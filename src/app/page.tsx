@@ -880,11 +880,11 @@ export default function LabLinkConsole() {
                         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                           <div className="flex items-start gap-3">
                             <img
-                              src={previewUrl}
-                              alt={item.name}
-                              loading="lazy"
-                              decoding="async"
-                              className="w-28 h-20 object-contain rounded-[5px] border border-[#E2E8F0] shrink-0 hidden sm:block"
+                                src={previewUrl}
+                                alt={item.name}
+                                loading="lazy"
+                                decoding="async"
+                                className="w-20 h-16 sm:w-28 sm:h-20 object-contain rounded-[5px] border border-[#E2E8F0] shrink-0 block"
                             />
                             <div>
                               <div className="flex flex-wrap items-center gap-2">
