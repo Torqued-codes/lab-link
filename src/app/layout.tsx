@@ -24,6 +24,10 @@ export const metadata: Metadata = {
   title: "LabLink — Campus Laboratory Resource & Scheduling System",
   description:
     "Cross-department laboratory equipment discovery, project-based slot reservations, faculty approval routing, and deadline-aware conflict resolution.",
+  icons: {
+    icon: "/lablink.png",
+    apple: "/lablink.png",
+  },
 };
 
 export default function RootLayout({

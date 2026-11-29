@@ -578,18 +578,21 @@ export default function LabLinkConsole() {
       <header className="sticky top-0 z-30 border-b border-[#E2E8F0] bg-[#FFFFFF]">
         <div className="max-w-[1400px] mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <div
-              aria-hidden="true"
-              className="w-7 h-7 rounded-[5px] bg-[#014BBE] flex items-center justify-center font-display font-bold text-xs text-[#F8FAFC]"
-            >
-              LL
-            </div>
-            <span className="font-display font-bold text-base text-[#090D16]">LabLink</span>
+            <img
+              src="/lablink.png"
+              alt="LabLink Logo"
+              width={112}
+              height={32}
+              decoding="async"
+              className="h-8 w-auto object-contain rounded-[4px]"
+            />
+            <span className="font-display font-bold text-base text-[#090D16]">
+              LabLink
+            </span>
             <span className="hidden md:inline-block font-mono-tech text-[11px] px-2 py-0.5 rounded-[4px] bg-[#F4F7FB] text-[#014BBE] border border-[#E2E8F0]">
               {SANDBOX_PERSONAS[role].workspaceTitle}
             </span>
           </div>
-
           <div className="flex items-center gap-2 font-mono-tech text-xs bg-[#F4F7FB] px-3 py-1.5 rounded-[6px] border border-[#E2E8F0]">
             <UserCheck className="w-3.5 h-3.5 text-[#014BBE]" aria-hidden="true" />
             <span className="font-semibold text-[#090D16]">{SANDBOX_PERSONAS[role].fullName}</span>
