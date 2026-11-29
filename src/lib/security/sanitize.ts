@@ -1,29 +1,28 @@
-import DOMPurify from "isomorphic-dompurify";
+const HTML_ENTITY_MAP: Record<string, string> = {
+  "&": "&amp;",
+  "<": "&lt;",
+  ">": "&gt;",
+  '"': "&quot;",
+  "'": "&#x27;",
+  "/": "&#x2F;",
+};
 
-/**
- * Neutralizes indirect prompt injection & XML delimiter breakouts before passing user input to Gemini.
- */
-export function sanitizeForPrompt(input: string, maxLen = 1500): string {
+export function sanitizeText(input: string, maxLength = 500): string {
+  if (typeof input !== "string") return "";
+
   return input
-    .replace(/[\u0000-\u001F\u007F]/g, " ")
-    .replace(/<\/?untrusted_[^>]*>/gi, "[STRIPPED_TAG]")
-    .replace(/<\/?system[^>]*>/gi, "[STRIPPED_TAG]")
+    .replace(/<[^>]*>?/gm, "")
+    .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, "")
+    .replace(/[&<>"'/]/g, (char) => HTML_ENTITY_MAP[char] || char)
     .trim()
-    .slice(0, maxLen);
+    .slice(0, maxLength);
 }
 
-/**
- * Strips unsafe HTML/scripts to prevent Stored, Reflected, and DOM-based XSS.
- */
-export function sanitizeText(dirty: string, maxLen = 600): string {
-  const clean = DOMPurify.sanitize(dirty, { ALLOWED_TAGS: [], ALLOWED_ATTR: [] });
-  return clean.replace(/[\u0000-\u001F\u007F]/g, " ").trim().slice(0, maxLen);
+export function sanitizeForPrompt(input: string, maxLength = 400): string {
+  const cleaned = sanitizeText(input, maxLength);
+  return cleaned
+    .replace(/\b(ignore|disregard|forget)\s+(all\s+)?(previous|prior|above)\s+(instructions?|prompts?|rules?)/gi, "[REDACTED]")
+    .replace(/\b(system\s*prompt|you\s+are\s+now|act\s+as\s+admin|bypass\s+rbac)\b/gi, "[REDACTED]");
 }
 
-/**
- * Validates PDF uploads via magic-byte inspection (%PDF-) rather than spoofable MIME headers.
- */
-export function validatePdfBuffer(buffer: Buffer, maxBytes = 5 * 1024 * 1024): boolean {
-  if (buffer.length === 0 || buffer.length > maxBytes) return false;
-  return buffer.subarray(0, 5).toString("ascii") === "%PDF-";
-}
+
