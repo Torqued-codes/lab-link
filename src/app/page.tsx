@@ -36,8 +36,8 @@ const TODAY_ISO = "2026-11-23";
 
 const SANDBOX_PERSONAS: Record<Role, { badge: string; fullName: string; workspaceTitle: string }> = {
   STUDENT: {
-    badge: "Student: Aarav",
-    fullName: "Aarav Sharma (24ETCS000001)",
+    badge: "Student: Ram",
+    fullName: "Ram Sharma (24ETCS000001)",
     workspaceTitle: "Student Workbench",
   },
   FACULTY: {
